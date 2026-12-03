@@ -1,0 +1,27 @@
+name: Copiar imagens da Brevo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar imagens
+        run: |
+          mkdir -p news/img
+          B=https://img.mailinblue.com/11436394/images/rnb/original
+          curl -fsSL -o news/img/cabecalho.png  $B/6aecde2cc44b949c3c9f1029.png
+          curl -fsSL -o news/img/beneficios.png $B/6aecde2f14eea7433d7a9e8e.png
+          curl -fsSL -o news/img/titulo-masculino.png $B/6aecde386a883b0bbd013748.png
+          curl -fsSL -o news/img/whatsapp.png   $B/6aecde3bd3921d88f87d5fb7.png
+          curl -fsSL -o news/img/endereco.png   $B/6aecde3f4d312158e2c0846f.png
+          ls -la news/img
+      - name: Salvar no repositorio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add news/img
+          git commit -m "Copia imagens da Brevo para o repositorio" || echo "nada a commitar"
+          git push
